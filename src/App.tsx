@@ -52,6 +52,7 @@ export default function App() {
 
   // Generate a solvable puzzle
   const generatePuzzle = useCallback((diff: Difficulty) => {
+    setDifficulty(diff);
     let newGrid = createEmptyGrid();
     const clicks = DIFFICULTY_CONFIG[diff].clicks;
 
@@ -143,7 +144,6 @@ export default function App() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 + idx * 0.1 }}
                   onClick={() => {
-                    setDifficulty(level);
                     generatePuzzle(level);
                   }}
                   className="group relative overflow-hidden bg-zinc-900/50 border border-zinc-800 p-6 rounded-2xl transition-all hover:border-orange-500/50 hover:bg-zinc-800/80"
@@ -201,20 +201,22 @@ export default function App() {
               </div>
 
               <div className="flex gap-2">
-                <button
+                <motion.button
+                  whileTap={{ scale: 0.9 }}
                   onClick={() => generatePuzzle(difficulty!)}
                   className="p-2 hover:bg-zinc-900 rounded-full transition-colors text-zinc-400 hover:text-white"
                   title="New Puzzle"
                 >
                   <Sparkles className="w-6 h-6" />
-                </button>
-                <button
-                  onClick={resetGame}
+                </motion.button>
+                <motion.button
+                  whileTap={{ scale: 0.9 }}
+                  onClick={() => resetGame()}
                   className="p-2 hover:bg-zinc-900 rounded-full transition-colors text-zinc-400 hover:text-white"
                   title="Reset Puzzle"
                 >
                   <RotateCcw className="w-6 h-6" />
-                </button>
+                </motion.button>
               </div>
             </div>
 
@@ -298,14 +300,6 @@ export default function App() {
                 <Settings2 className="w-3 h-3" />
                 <span>Click a square to toggle it and its neighbors</span>
               </div>
-              
-              <button
-                onClick={resetGame}
-                className="flex items-center gap-2 text-zinc-500 hover:text-orange-500 transition-colors text-[10px] uppercase tracking-[0.2em] font-bold"
-              >
-                <RotateCcw className="w-3 h-3" />
-                Reset Current Puzzle
-              </button>
             </div>
           </motion.div>
         )}
